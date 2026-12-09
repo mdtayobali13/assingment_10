@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:assingment_ten_minutes/constant/app_colors.dart';
 import 'package:assingment_ten_minutes/constant/app_constant.dart';
+import 'package:assingment_ten_minutes/utils/notice_theme_extension.dart';
 
 class AppThemeConfiguration {
   ////////////// constructor
@@ -57,7 +58,11 @@ class AppThemeConfiguration {
         borderSide: BorderSide(color: AppColors.instance.error),
       ),
     ),
+    extensions: <ThemeExtension<dynamic>>[NoticeThemeExtension.light],
   );
 
-  ThemeData darkThemeData = ThemeData.dark(useMaterial3: true);
+  ThemeData darkThemeData = ThemeData.dark(useMaterial3: true).copyWith(
+    scaffoldBackgroundColor: NoticeThemeExtension.dark.pageBackground,
+    extensions: <ThemeExtension<dynamic>>[NoticeThemeExtension.dark],
+  );
 }

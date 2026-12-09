@@ -1,0 +1,45 @@
+{
+  "notices": {
+    "title": "Notices",
+    "mark_all_read": "Mark all read",
+    "filters": {
+      "all": "All",
+      "unread": "Unread",
+      "exams": "Exams",
+      "classes": "Classes"
+    },
+    "categories": {
+      "exams": "Exams",
+      "classes": "Classes",
+      "general": "General"
+    },
+    "badges": {
+      "new": "New"
+    },
+    "empty": {
+      "title": "No notices yet",
+      "subtitle": "New notices from your school show up here"
+    },
+    "empty_unread": {
+      "title": "You're all caught up",
+      "subtitle": "No unread notices right now."
+    },
+    "error": {
+      "title": "Couldn't load notices",
+      "subtitle": "Check your connection and try again.",
+      "retry": "Retry"
+    },
+    "snackbar": {
+      "mark_read_failed": "Couldn't mark as read",
+      "retry": "RETRY"
+    },
+    "debug": {
+      "title": "Demo & Debug Controls",
+      "fail_next_load": "Fail next load once",
+      "fail_next_save": "Fail next save once (rollback)",
+      "dark_mode": "Dark mode",
+      "language_bn": "Bangla language (বাংলা)",
+      "reset_read": "Reset saved read state & reload"
+    }
+  }
+}

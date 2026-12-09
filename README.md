@@ -1,805 +1,119 @@
-# 🚀 Flutter Riverpod Template
+# Assingment Ten Minutes — Notice 101
 
-A production-ready, security-hardened Flutter starter template with Riverpod state management, Go Router navigation, Dio API layer, Socket.IO real-time support, and 26 industry-standard security best practices applied out of the box.
-
----
-
-## 📋 Table of Contents
-
-- [Features](#-features)
-- [Tech Stack](#-tech-stack)
-- [Project Structure](#-project-structure)
-- [Getting Started](#-getting-started)
-- [Environment Configuration](#-environment-configuration)
-- [Running the App](#-running-the-app)
-- [API Integration Guide](#-api-integration-guide)
-- [State Management](#-state-management)
-- [Navigation / Routing](#-navigation--routing)
-- [Storage Guide](#-storage-guide)
-- [Socket.IO Guide](#-socketio-guide)
-- [Adding a New Screen](#-adding-a-new-screen)
-- [Security Overview](#-security-overview)
-- [Android Release Signing](#-android-release-signing)
-- [CI/CD](#-cicd)
-- [Changing the Package Name](#-changing-the-package-name)
-- [Flutter Version](#-flutter-version)
+A clean, modular single-screen **Notices** board built with Flutter, Riverpod codegen, Freezed, GoRouter, Dio Mock Adapter, Easy Localization (English & Bangla), and Light/Dark theme support.
 
 ---
 
-## ✨ Features
-
-- ✅ **Riverpod 3.x** state management with full lifecycle observer
-- ✅ **Go Router** with internet-gating redirect and 404 handling
-- ✅ **Dio** HTTP client with interceptors, token refresh, and typed results
-- ✅ **Socket.IO** with auto-reconnect and authenticated handshake
-- ✅ **Secure token storage** via Android Keystore / iOS Keychain
-- ✅ **Dark / Light theme** with persistent preference
-- ✅ **Multi-language** translation support with caching
-- ✅ **Real internet reachability** check (not just connectivity)
-- ✅ **Custom widgets** — inputs, buttons, image pickers, dialogs, skeletons
-- ✅ **OTP utilities**, email masking, date/time formatting
-- ✅ **Firebase** push notifications (FCM)
-- ✅ **Error boundary** — custom error widget replaces Flutter's red screen
-- ✅ **CI/CD** pipeline with secret-leak detection
-
----
-
-## 🛠 Tech Stack
-
-| Package | Version | Purpose |
-|---|---|---|
-| `flutter_riverpod` | ^3.3.1 | State management |
-| `go_router` | ^17.2.1 | Declarative routing |
-| `dio` | ^5.9.2 | HTTP client |
-| `flutter_secure_storage` | ^9.2.4 | Encrypted token storage |
-| `shared_preferences` | ^2.5.5 | Non-sensitive preferences |
-| `socket_io_client` | ^3.1.2 | Real-time WebSocket |
-| `connectivity_plus` | ^7.1.1 | Network state |
-| `firebase_messaging` | ^16.2.0 | Push notifications |
-| `firebase_core` | ^4.7.0 | Firebase init |
-| `cached_network_image` | ^3.4.1 | Image caching |
-| `image_picker` | ^1.2.1 | Camera / gallery |
-| `skeletonizer` | ^2.1.3 | Skeleton loaders |
-| `pretty_dio_logger` | ^1.4.0 | Debug-only API logging |
-| `permission_handler` | ^12.0.1 | Runtime permissions |
-| `app_links` | ^7.0.0 | Deep links / payments |
-| `change_app_package_name` | ^1.5.0 | Package name changer |
-
----
-
-## 📁 Project Structure
-
-```
-flutter_riverpod_template/
-│
-├── .env.example                        # Safe env template — commit this
-├── .gitignore                          # Blocks keys, .env, JKS files
-├── .github/
-│   └── workflows/
-│       └── ci.yml                      # CI: lint, test, secret scan, build
-│
-├── android/
-│   ├── key.properties.example          # Signing template — commit this
-│   └── key.properties                  # Real credentials — NEVER commit (gitignored)
-│
-├── assets/
-│   ├── fonts/                          # Poppins font family (5 weights)
-│   ├── images/                         # App images / placeholders
-│   └── icons/                          # App icons
-│
-└── lib/
-    │
-    ├── main.dart                       # App entry point, orientation lock, UI overlay
-    ├── main_app_entry.dart             # ProviderScope, MaterialApp.router, theme, overlay
-    │
-    ├── constant/
-    │   ├── app_api_url.dart            # All API endpoint strings + --dart-define base URL
-    │   ├── app_colors.dart             # Full color palette (gray, red, blue, purple, orange…)
-    │   ├── app_constant.dart           # App-wide constants (font name, etc.)
-    │   ├── app_asserts_icons_path.dart # Icon asset path strings
-    │   └── app_asserts_image_path.dart # Image asset path strings
-    │
-    ├── routes/
-    │   ├── app_routes.dart             # GoRouter config, redirect logic, nav helpers
-    │   ├── app_routes_key.dart         # Route name/path string constants
-    │   └── internet_check_provider.dart# StreamProvider — real HTTP reachability probe
-    │
-    ├── services/
-    │   │
-    │   ├── api/
-    │   │   ├── api.dart                # AppApi — Dio singleton, interceptors, token refresh
-    │   │   ├── api_services.dart       # CRUD methods 
-    │   │   ├── non_auth_api.dart       # Unauthenticated Dio (login, refresh, reset password)
-    │   │   └── ssl_pinning_scaffold.dart # SSL pinning how-to guide
-    │   │
-    │   ├── repository/
-    │   │   ├── auth_repository.dart    # login, signup, OTP, forgot password, profile update
-    │   │   └── base_repository.dart    # terms, about us, privacy policy, FAQ
-    │   │
-    │   ├── sockets/
-    │   │   └── app_socket_all_operation.dart # Socket.IO — connect, emit, listen, reconnect
-    │   │
-    │   └── storage/
-    │       ├── storage_key.dart        # All SharedPreferences / SecureStorage key constants
-    │       └── storage_services.dart   # Secure (token, role) + pref (theme, language) storage
-    │
-    ├── screens/
-    │   ├── splash_screen/
-    │   │   └── splash_screen.dart
-    │   ├── home_screen/
-    │   │   └── home_screen.dart
-    │   ├── profile_screen/
-    │   │   └── profile_screen.dart
-    │   └── base_screen/                # Shared utility screens
-    │       ├── about_us_screen/
-    │       │   ├── about_us_screen.dart
-    │       │   └── provider/about_us_screen_provider.dart
-    │       ├── faq_screen/
-    │       │   ├── faq_screen.dart
-    │       │   ├── models/f_a_q_screen_data_model.dart
-    │       │   ├── providers/f_a_q_screen_provider.dart
-    │       │   └── widgets/
-    │       │       ├── faq_card.dart
-    │       │       └── faq_card_loader.dart
-    │       ├── privacy_policy_screen/
-    │       ├── terms_and_conditions_screen/
-    │       └── widgets/
-    │           ├── base_data_widget.dart      # Async state widget (loading/error/data)
-    │           └── base_no_found_data_widget.dart
-    │
-    ├── error_handling_screen/
-    │   ├── error_screen.dart           # Replaces Flutter red-screen-of-death
-    │   ├── no_internet_screen          # internet status base show
-    │   └── not_found_screen.dart       # 404 router fallback
-    │
-    ├── utils/
-    │   ├── app_log.dart                # Debug-only logging with sensitive value redaction
-    │   ├── app_size.dart               # Responsive sizing (width/height from design spec)
-    │   ├── app_snack_bar.dart          # Overlay and scaffold snackbars (error/success/info)
-    │   ├── app_theme.dart              # ThemeNotifier + themeProvider (dark/light toggle)
-    │   ├── app_theme_configuration.dart# Full Material3 ThemeData (light + dark)
-    │   ├── gap.dart                    # Responsive SizedBox shorthand
-    │   ├── otp_related_function.dart   # OTP timer formatting, email masking
-    │   ├── observer/
-    │   │   └── logger_ob_server.dart   # ProviderObserver — logs add/update/dispose/mutations
-    │   └── languages/
-    │       ├── language_provider.dart  # Riverpod language state + persistence
-    │       └── translation_cache.dart  # SharedPreferences-backed translation cache
-    │
-    └── widgets/
-        ├── app_image/
-        │   ├── app_image.dart          # Cached network image with placeholder
-        │   └── app_image_circular.dart # Circular avatar variant
-        ├── buttons/
-        │   ├── app_button.dart         # Primary app button
-        │   ├── common_app_bar.dart     # Reusable AppBar
-        │   ├── custom_check_box_button.dart
-        │   ├── customer_favorite_button.dart
-        │   └── flutter_switch.dart     # Toggle switch
-        ├── inputs/
-        │   ├── app_input_widget.dart   # Standard text input
-        │   ├── app_input_widget_tow.dart
-        │   ├── app_in_put_unfocused.dart
-        │   ├── text_input_number_limit.dart
-        │   └── formatter/             # Input formatters
-        │       ├── decimal_text_input_formatter.dart
-        │       ├── leading_zero_remover_formatter.dart
-        │       ├── max_number_formater.dart
-        │       ├── otp_input_formatter.dart
-        │       ├── otp_number_formatter.dart
-        │       └── remove_leading_zero_formatter.dart
-        ├── texts/
-        │   ├── app_text.dart           # Styled text widget (Poppins, color, weight)
-        │   ├── app_date_time_formate.dart
-        │   ├── app_expandable_text.dart
-        │   └── app_html_text.dart      # HTML-rendered text (terms, about us)
-        ├── dialogs/
-        │   ├── log_out_dialog.dart
-        │   └── up_coming_dialog.dart
-        ├── loading/
-        │   └── app_loading.dart        # Circular loading indicator
-        ├── overlay/
-        │   └── app_overlay_helper.dart # Global overlay insertion helpers
-        ├── search_animation/
-        │   └── search_animation.dart
-        ├── custom_date_picker/
-        │   ├── custom_show_date_picker.dart
-        │   └── custom_time_picker.dart
-        ├── custom_expansion_tile/
-        │   └── custom_expansion_tile.dart
-        ├── custom_paints/
-        │   └── dotted_border_painter.dart
-        └── image_userPick/
-            ├── image_user_pick.dart
-            └── image_user_picker.dart
-```
-
----
-
-## 🚀 Getting Started
+## How to Run
 
 ### Prerequisites
+- Flutter stable (`3.41.x`) / Dart `^3.11.0`
 
-- Flutter `3.41.6` (stable)
-- Dart SDK `^3.11.0`
-- Android Studio / Xcode
-- Firebase project (for push notifications)
-
-### 1. Clone the repository
-
+### Steps
 ```bash
-git clone https://github.com/yourname/flutter_riverpod_template.git
-cd flutter_riverpod_template
-```
-
-### 2. Create your local environment file
-
-```bash
-cp .env.example .env
-```
-
-Open `.env` and set your server URL:
-
-```env
-BASE_URL_DEV=http://localhost:6008/api/v1
-BASE_URL_PROD=https://api.yourapp.com/api/v1
-```
-
-> `.env` is gitignored — never commit it.
-
-### 3. Set up Android signing
-
-```bash
-cp android/key.properties.example android/key.properties
-```
-
-Fill in `android/key.properties` with your real keystore credentials.
-Generate a new keystore if you don't have one:
-
-```bash
-keytool -genkeypair -v \
-  -keystore android/app/release.jks \
-  -keyalg RSA -keysize 2048 \
-  -validity 10000 \
-  -alias your-key-alias
-```
-
-> `key.properties` is gitignored — never commit it.
-
-### 4. Install dependencies
-
-```bash
+# 1. Install dependencies
 flutter pub get
-```
 
-### 5. Set up Firebase (push notifications)
+# 2. Generate Freezed, JSON, and Riverpod files
+dart run build_runner build --delete-conflicting-outputs
 
-```bash
-# Install FlutterFire CLI
-dart pub global activate flutterfire_cli
+# 3. Run the app (launches directly on Notices screen)
+flutter run
 
-# Configure Firebase (generates google-services.json + GoogleService-Info.plist)
-flutterfire configure
-```
-
-> Both files are gitignored. Store them as CI secrets for automated builds.
-
----
-
-## 🌐 Environment Configuration
-
-Base URLs are **never hardcoded**. They are injected at build time using `--dart-define`:
-
-```bash
-# Development
-flutter run --dart-define=BASE_URL=http://localhost:6008/api/v1
-
-# Staging
-flutter run --dart-define=BASE_URL=https://staging.yourapp.com/api/v1
-
-# Production
-flutter build apk --release \
-  --dart-define=BASE_URL=https://api.yourapp.com/api/v1
-```
-
-The value is read in `lib/constant/app_api_url.dart`:
-
-```dart
-static const String _baseUrlFromEnv = String.fromEnvironment(
-  'BASE_URL',
-  defaultValue: 'https://api.yourapp.com/api/v1',
-);
-```
-
-> HTTP (non-TLS) URLs are **blocked at runtime in release builds**. Production always requires HTTPS.
-
----
-
-## ▶️ Running the App
-
-```bash
-# Debug (development server)
-flutter run --dart-define=BASE_URL=http://localhost:6008/api/v1
-
-# Release APK
-flutter build apk --release \
-  --dart-define=BASE_URL=https://api.yourapp.com/api/v1
-
-# Release IPA (iOS)
-flutter build ipa --release \
-  --dart-define=BASE_URL=https://api.yourapp.com/api/v1
-
-# Run tests
-flutter test
-
-# Lint
+# 4. Run static analysis & tests
 flutter analyze
+flutter test
 ```
 
 ---
 
-## 🔌 API Integration Guide
+## Feature Architecture
 
-### Making API calls
+Strict Clean Architecture separation under `lib/features/notices/`:
 
-All calls go through `ApiServices` which returns a typed `AppResult<T>`:
-
-```dart
-// In your repository
-final result = await ApiServices.instance.getServices('/products');
-
-if (result is AppSuccess) {
-  final data = result.data; // dynamic
-} else if (result is AppFailure) {
-  print(result.message);   // user-facing error message
-  print(result.statusCode); // HTTP status code
-}
-```
-
-### Available methods
-
-```dart
-final api = ApiServices.instance;
-
-// GET
-await api.getServices('/endpoint', queryParameters: {'page': 1});
-
-// POST
-await api.postServices(url: '/endpoint', body: {'key': 'value'});
-
-// PUT
-await api.putServices(url: '/endpoint', body: body);
-
-// PATCH
-await api.patchServices(url: '/endpoint', body: formData);
-
-// DELETE
-await api.deleteServices(url: '/endpoint', body: body);
-```
-
-### Adding a new endpoint
-
-Open `lib/constant/app_api_url.dart` and add your endpoint:
-
-```dart
-final String products = '/products';
-final String productDetail = '/products/:id';
-```
-
-### Adding a new repository
-
-```dart
-class ProductRepository {
-  ProductRepository._();
-  static final ProductRepository instance = ProductRepository._();
-
-  final ApiServices _api = ApiServices.instance;
-  final AppApiUrl _url = AppApiUrl.instance;
-
-  Future<List<Product>> getProducts() async {
-    final result = await _api.getServices(_url.products);
-    if (result.data?['data'] is List) {
-      return (result.data['data'] as List)
-          .map((e) => Product.fromJson(e))
-          .toList();
-    }
-    return [];
-  }
-}
+```text
+lib/features/notices/
+├── data/
+│   ├── datasources/
+│   │   └── notice_mock_dio_adapter.dart   # Dio HttpClientAdapter (5s load delay, SharedPreferences persistence)
+│   ├── models/
+│   │   ├── notice_dto.dart                # @freezed + json_serializable DTOs
+│   │   └── notice_read_response_dto.dart  # @freezed POST read / read-all DTOs
+│   └── repositories/
+│       └── notice_repository_impl.dart    # Concrete repository using Dio + Mock Adapter
+├── domain/
+│   ├── entities/
+│   │   ├── notice_category.dart           # Pure Dart category enum
+│   │   ├── notice_entity.dart             # @freezed domain entities
+│   │   └── notice_filter.dart             # Pure Dart filter enum
+│   └── repositories/
+│       └── notice_repository.dart         # Abstract domain contract
+└── presentation/
+    ├── providers/
+    │   ├── notice_repository_provider.dart # @riverpod DI hook (overridden in main_app_entry.dart)
+    │   ├── notices_notifier.dart           # @riverpod Notifier (optimistic read, rollback, double-tap guard)
+    │   └── notices_state.dart              # @freezed presentation state
+    ├── screens/
+    │   └── notices_screen.dart             # Concise root screen (<= 10 lines build, never imports data/)
+    ├── utils/
+    │   ├── notice_category_ui_extension.dart
+    │   └── notice_snackbar_helper.dart
+    └── widgets/                            # Single-responsibility modular *_widget.dart files
 ```
 
 ---
 
-## 🔄 State Management
+## Verifying All Required States
 
-This template uses **Riverpod 3.x** with `StateNotifierProvider` for async state.
-
-### Pattern used across all screens
-
-```dart
-// 1. Provider
-final productProvider = StateNotifierProvider<ProductNotifier,
-    AsyncValue<List<Product>>>((ref) => ProductNotifier());
-
-// 2. Notifier
-class ProductNotifier extends StateNotifier<AsyncValue<List<Product>>> {
-  ProductNotifier() : super(const AsyncLoading()) {
-    load();
-  }
-
-  Future<void> load() async {
-    try {
-      final data = await ProductRepository.instance.getProducts();
-      state = AsyncData(data);
-    } catch (e, st) {
-      state = AsyncError(e, st);
-    }
-  }
-}
-
-// 3. In widget
-class ProductScreen extends ConsumerWidget {
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final state = ref.watch(productProvider);
-    return state.when(
-      data: (products) => ProductList(products: products),
-      loading: () => const AppLoading(),
-      error: (e, _) => ErrorText(message: e.toString()),
-    );
-  }
-}
-```
-
-### ProviderObserver
-
-Every provider lifecycle event is logged in debug mode via `LoggerObServer`:
-
-```
-🟢 Provider Added   — name, type, value
-🌀 Provider Updated — previous value → new value
-🔴 Provider Disposed
-⚠️ Provider Error   — error + stack trace
-🚀 Mutation Started / ✅ Success / ❌ Error
-```
-
-### Resetting all providers (logout)
-
-Call `resetRiverpod()` from `MainAppEntry` to wipe all provider state on logout:
-
-```dart
-// Access via a callback passed down or a global key
-mainAppEntryState.resetRiverpod();
-```
+| State | How to Verify |
+|---|---|
+| **Loading State (5s skeleton)** | Launch the app or pull-to-refresh — `NoticeMockDioAdapter` waits 5 seconds while rendering 6 shimmer skeleton cards (`NoticeSkeletonListWidget`). |
+| **Empty State (No notices yet)** | Comment out the `'notices'` line inside `NoticeMockDioAdapter._handleGetNotices` (`lib/features/notices/data/datasources/notice_mock_dio_adapter.dart`) and pass `const []`. |
+| **Empty Unread State** | Tap **Mark all read**, then switch to the **Unread** chip to see *"You're all caught up"*. |
+| **Error State + Retry** | Turn off device internet (or long-press the **Notices** title → enable **Fail next load once** and pull to refresh), then reconnect and tap **Retry**. |
+| **Optimistic Rollback + Snackbar** | Long-press the **Notices** title → enable **Fail next save once (rollback)** → tap an unread notice or **Mark all read**. The item rolls back to unread and shows *"Couldn't mark as read"* with a working **RETRY** button. |
+| **Persistence Across Restart** | Mark one or more notices read, kill and relaunch the app — read state persists via `SharedPreferences`. |
+| **Bangla / English & Dark / Light** | Long-press the **Notices** title to toggle **Bangla language (বাংলা)** and **Dark mode** live. |
 
 ---
 
-## 🧭 Navigation / Routing
+## Key Decisions
 
-Navigation uses **Go Router** accessed through the `AppRoutes` singleton.
-
-### Route keys
-
-All route names and paths are in `lib/routes/app_routes_key.dart`:
-
-```dart
-AppRoutesKey.instance.splash       // "splash"
-AppRoutesKey.instance.initial      // "/"
-AppRoutesKey.instance.noInternetScreen
-```
-
-### Navigation methods
-
-```dart
-final router = AppRoutes.instance;
-
-router.go('/home');                          // Replace entire stack
-router.push('/detail');                      // Push onto stack
-router.pop();                                // Pop current screen
-router.pushReplacement('/home');             // Replace top of stack
-router.goNamed('productDetail',
-  pathParameters: {'id': '123'});            // Named route with params
-```
-
-### Adding a new route
-
-Open `lib/routes/app_routes.dart` and add a `GoRoute`:
-
-```dart
-GoRoute(
-  path: '/products',
-  name: AppRoutesKey.instance.products,
-  builder: (context, state) => const ProductScreen(),
-),
-```
-
-Add the key in `app_routes_key.dart`:
-
-```dart
-final String products = 'products';
-```
-
-### Internet gating
-
-The router automatically redirects to the no-internet screen when offline and back to the previous screen when connectivity is restored. No manual handling needed.
+1. **Dio `HttpClientAdapter` Mock**: Implementing `HttpClientAdapter` directly on a dedicated `Dio` instance exercises the real Dio pipeline (`GET /notices`, `GET /notices?filter=unread`, `POST /notices/{id}/read`, `POST /notices/read-all`) without external servers or API keys.
+2. **Strict Layer Isolation**: `presentation/` depends only on `domain/`; `NoticeRepositoryImpl` is injected exclusively at the composition root (`main_app_entry.dart`).
+3. **Optimistic Updates with Double-Tap Protection**: Opening an unread notice immediately expands it in place and marks it read while decrementing the Unread chip count badge. Concurrent taps on the same notice or **Mark all read** are guarded by in-flight tracking, and failed saves roll back cleanly with a **RETRY** snackbar.
+4. **Theme Extension (`NoticeThemeExtension`)**: All palette colors (`#0891B2`, `#E6F6FA`, `#0F2530`, `#E5484D`) and layout spacing/radius tokens live in a `ThemeExtension` supporting both Light and Dark themes.
+5. **Localization (`easy_localization`)**: All UI strings live in `assets/translations/en.json` and `assets/translations/bn.json`; notice titles and bodies dynamically switch using `title_en`/`title_bn` and `body_en`/`body_bn`.
 
 ---
 
-## 💾 Storage Guide
+## What Was Cut & Future Improvements
 
-### What goes where
-
-|       Data      |       Storage        |       Reason       |
-|-----------------|----------------------|--------------------|
-| Access token | `flutter_secure_storage` | Encrypted, Keychain/Keystore |
-| Refresh token | `flutter_secure_storage` | Encrypted |
-| User role | `flutter_secure_storage` | RBAC-sensitive |
-| Login data / PII | `flutter_secure_storage` | May contain personal info |
-| Dark mode preference | `SharedPreferences` | Not sensitive |
-| Language preference | `SharedPreferences` | Not sensitive |
-| First-time flag | `SharedPreferences` | Not sensitive |
-
-### Usage
-
-```dart
-final storage = StorageServices.instance;
-
-// Save token (secure)
-await storage.setToken('eyJ...');
-
-// Read token
-final token = await storage.getToken();
-
-// Save preference
-await storage.setDarkMode(true);
-
-// Full logout — wipes ALL secure keys
-await storage.logout();
-```
-
-### Storage keys
-
-All key strings are defined in `lib/services/storage/storage_key.dart` — never use raw strings.
+- **Cut**: Swipe-to-mark read/unread with undo and attachment link chips (optional bonus items) to keep the core notice workflow rock-solid and clean.
+- **With More Time**:
+  - Add swipe actions (`Dismissible`) with undo snackbar for read/unread toggling.
+  - Support rich attachment chips and deep-link routing to a specific notice ID via `go_router`.
+  - Add golden tests covering Light/Dark modes and EN/BN layouts.
 
 ---
 
-## 🔌 Socket.IO Guide
+## AI Usage Log (All Prompts)
 
-### Connect (typically in splash or after login)
-
-```dart
-await AppSocketAllOperation.instance.initializeSocket();
-```
-
-The auth token is automatically read from secure storage and included in the handshake.
-
-### Listen to events
-
-```dart
-AppSocketAllOperation.instance.readEvent(
-  event: 'new_message',
-  handler: (data) {
-    // data is dynamic — cast as needed
-    final message = Message.fromJson(data);
-  },
-);
-```
-
-### Emit events
-
-```dart
-AppSocketAllOperation.instance.emitEvent(
-  'send_message',
-  {'roomId': '123', 'text': 'Hello'},
-);
-```
-
-### Disconnect (on logout)
-
-```dart
-AppSocketAllOperation.instance.dispose();
-```
-
----
-
-## 📱 Adding a New Screen
-
-Follow this pattern to add any new feature screen:
-
-**1. Create the screen folder**
-```
-lib/screens/product_screen/
-  ├── product_screen.dart
-  ├── models/
-  │   └── product_model.dart
-  ├── providers/
-  │   └── product_provider.dart
-  └── widgets/
-      └── product_card.dart
-```
-
-**2. Create the model**
-```dart
-// models/product_model.dart
-class ProductModel {
-  final String id;
-  final String name;
-  const ProductModel({required this.id, required this.name});
-
-  factory ProductModel.fromJson(Map json) =>
-      ProductModel(id: '${json['_id']}', name: '${json['name']}');
-}
-```
-
-**3. Create the provider**
-```dart
-// providers/product_provider.dart
-final productProvider = StateNotifierProvider<_ProductNotifier,
-    AsyncValue<List<ProductModel>>>((ref) => _ProductNotifier());
-
-class _ProductNotifier extends StateNotifier<AsyncValue<List<ProductModel>>> {
-  _ProductNotifier() : super(const AsyncLoading()) {
-    _load();
-  }
-
-  Future<void> _load() async {
-    try {
-      final data = await ProductRepository.instance.getProducts();
-      state = AsyncData(data);
-    } catch (e, st) {
-      state = AsyncError(e, st);
-    }
-  }
-}
-```
-
-**4. Build the screen**
-```dart
-// product_screen.dart
-class ProductScreen extends ConsumerWidget {
-  const ProductScreen({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final state = ref.watch(productProvider);
-    return Scaffold(
-      appBar: const CommonAppBar(title: 'Products'),
-      body: state.when(
-        data: (list) => ListView.builder(
-          itemCount: list.length,
-          itemBuilder: (_, i) => ProductCard(product: list[i]),
-        ),
-        loading: () => const Skeletonizer(child: _ProductSkeleton()),
-        error: (e, _) => BaseNoFoundDataWidget(message: e.toString()),
-      ),
-    );
-  }
-}
-```
-
-**5. Register the route** in `app_routes.dart` and add the key to `app_routes_key.dart`.
-
----
-
-## 🔒 Security Overview
-
-26 industry-standard security practices are applied:
-
-| # |       Fix       |       File       |
-|---|-----------------|------------------|
-| 1 | Tokens in `flutter_secure_storage` (Keychain/Keystore) | `storage_services.dart` |
-| 2 | Base URL from `--dart-define`, never hardcoded | `app_api_url.dart` |
-| 3 | Dead `_getDomain()` code removed | `app_api_url.dart` |
-| 4 | Global SSL bypass (`MyHttpOverrides`) removed | `main.dart` |
-| 5 | `key.properties` removed from git | `.gitignore` |
-| 6 | `dev_info.txt` removed from git | `.gitignore` |
-| 7 | `.gitignore` blocks `.env`, `*.jks`, `key.properties` | `.gitignore` |
-| 8 | SSL pinning scaffold provided | `ssl_pinning_scaffold.dart` |
-| 9 | Sensitive values auto-redacted in debug logs | `app_log.dart` |
-| 10 | Timeouts: 15s connect, 30s send/receive (was 120s) | `api.dart` |
-| 11 | `followRedirects = false` on all Dio instances | `api.dart`, `non_auth_api.dart` |
-| 12 | Token refresh mutex — prevents race conditions | `api.dart` |
-| 13 | Auth header cleared before logout redirect | `api.dart` |
-| 14 | DRY `_execute()` — single error handler, not 5 copies | `api_services.dart` |
-| 15 | Typed `AppResult<T>` replaces `dynamic / null` | `api_services.dart` |
-| 16 | Server error messages sanitised before showing to user | `api_services.dart` |
-| 17 | `postServices` uses `AppApi.instance` (not new Dio) | `api_services.dart` |
-| 18 | `Content-Type: application/json` set on `NonAuthApi` | `non_auth_api.dart` |
-| 19 | Cascade `..replaceAll` bug fixed to `.replaceAll` | `base_repository.dart` |
-| 20 | Repository returns `AppResult`, not raw `dynamic` | `base_repository.dart` |
-| 21 | Passwords never passed to `errorLog` | `auth_repository.dart` |
-| 22 | Email normalised (trim + lowercase) before all calls | `auth_repository.dart` |
-| 23 | Typed result from login — failure reason is explicit | `auth_repository.dart` |
-| 24 | File size validated before upload (max 10 MB) | `auth_repository.dart` |
-| 25 | Internet check uses real HTTP probe, not just connectivity | `internet_check_provider.dart` |
-| 26 | Auth token sent in Socket.IO handshake headers | `app_socket_all_operation.dart` |
-
----
-
-## 📦 Android Release Signing
-
-**Never commit your keystore or passwords.**
-
-### Local development
-
-```bash
-# Copy the example and fill in real values
-cp android/key.properties.example android/key.properties
-```
-
-### CI / GitHub Actions
-
-Store your keystore as a base64 GitHub Secret:
-
-```bash
-base64 -i android/app/release.jks | pbcopy
-# Paste into GitHub → Settings → Secrets → KEYSTORE_BASE64
-```
-
-Decode in your workflow:
-```yaml
-- name: Decode keystore
-  run: |
-    echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode \
-      > android/app/release.jks
-    echo "storePassword=${{ secrets.STORE_PASSWORD }}" >> android/key.properties
-    echo "keyPassword=${{ secrets.KEY_PASSWORD }}"     >> android/key.properties
-    echo "keyAlias=${{ secrets.KEY_ALIAS }}"           >> android/key.properties
-    echo "storeFile=../app/release.jks"                >> android/key.properties
-```
-
----
-
-## ⚙️ CI/CD
-
-The included GitHub Actions workflow (`.github/workflows/ci.yml`) runs on every push and pull request:
-
-1. **Secret leak scan** — fails if `key.properties` or `.env` is committed
-2. **Hardcoded IP scan** — fails if any raw IP appears in Dart source
-3. **Flutter analyse** — enforces lint rules (`--fatal-infos`)
-4. **Flutter test** — runs all unit and widget tests
-5. **Release APK build** — verifies `--dart-define` injection works end-to-end
-
----
-
-## 🏷️ Changing the Package Name
-
-```bash
-# Change both Android and iOS at once
-dart run change_app_package_name:main com.yourcompany.yourapp
-
-# Android only
-dart run change_app_package_name:main com.yourcompany.yourapp --android
-
-# iOS only
-dart run change_app_package_name:main com.yourcompany.yourapp --ios
-```
-
----
-
-## 📌 Flutter Version
-
-```
-Flutter : 3.41.6 (stable)
-Dart    : 3.11.x
-Java    : 17.0.x
-```
-
-To pin your Flutter version locally with FVM:
-
-```bash
-fvm install 3.41.6
-fvm use 3.41.6
-fvm flutter pub get
-```
-
----
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/your-feature`
-3. Commit your changes: `git commit -m 'feat: add your feature'`
-4. Push: `git push origin feature/your-feature`
-5. Open a Pull Request
-
+1. `"ai ta pakege name all chage kore deo oi screen gula design kore deo amon kore diba profational vabe design kore diba proti screen a jeno 10 ar besi code na thak ekta mathod a strac korba sob gula alada file alada widget kore diba profational vabe design kore deo"` (+ Notices wireframe screenshot)
+2. `"bane dei assingment_ten_minutes ami ai screen ta dichi oi tai hobe app run sathe sathe oi tai hobe]"`
+3. `"#0891B2 #E6F6FA #0F2530 #E5484D ai color gula app color ar moddhe rakhe sob jaygay call hobe"`
+4. `"same kore deo jei ta widget oi gular ses widget likhe diba"` (+ Expanded Notice wireframe screenshot)
+5. `"oi ta thik same vabe design kore deo"` (+ Unread Notices wireframe screenshot)
+6. `"Launching lib\main.dart on sdk gphone16k x86 64 in debug mode... package identifier or launch activity not found..."` (Android Gradle namespace & AGP 9 build fix)
+7. `"oi snack bar ta deo kothao click korle deo"` (+ Save Failed Rollback Snackbar wireframe screenshot)
+8. `"ai iffect kore deo"` (+ Skeleton Shimmer Loading wireframe screenshot)
+9. *(Empty State wireframe screenshot — "No notices yet")*
+10. *(Error State wireframe screenshot — "Couldn't load notices" + Retry)*
+11. *(Starter JSON payload `n_001`–`n_005`)* `"ai tar ekta sundor model create kore deo model ar moddhe notice_model"`
+12. `"GET /notices 200 with { server_time, notices: [...] } All notices"`
+13. `"ai khane tmi abar static dicho kn oi model create kortebolchi"` (Removed hardcoded Dart seed file)
+14. `"GET /notices?filter=unread 200 with the same shape Only notices with is_read: false"`
+15. `"POST /notices/{id}/read 200 with { id, is_read: true } Marks one notice as read / POST /notices/read-all 200 with { updated: <count> } Marks all notices as read"`
+16. *(Dio TLS handshake error log + full Notice 101 brief)* `"ai khane to base urls nai ai jonno oi oi error ase naki thak bosai deo"`
+17. `"ai ki instraction oi rokomi ache naki"` (Honest compliance audit against the Notice 101 brief)
+18. `"ok deo clean kore"` (Full clean migration to `features/notices/{data,domain,presentation}`, `riverpod_annotation`, `freezed`, `easy_localization` EN/BN, Light/Dark `NoticeThemeExtension`, and updated `README.md`)

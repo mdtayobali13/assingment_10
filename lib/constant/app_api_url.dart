@@ -19,6 +19,9 @@ class AppApiUrl {
   String termsAndConditions = "/rule/terms-and-conditions";
   String faq = "/faq";
   String notification = "/notification";
+  String notices = "/notices";
+  String noticesReadAll = "/notices/read-all";
+  String noticeRead(String id) => "/notices/$id/read";
   ////////////
   String login = "/login";
   String authDeleteAccount = "/authDeleteAccount";

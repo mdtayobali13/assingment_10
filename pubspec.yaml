@@ -55,6 +55,10 @@ dependencies:
   firebase_core: ^4.14.0
   device_info_plus: ^13.2.0
   vector_math: ^2.2.0
+  easy_localization: ^3.0.8
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.12.0
+  riverpod_annotation: ^4.0.8
 
 dev_dependencies:
   flutter_test:
@@ -63,6 +67,10 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   change_app_package_name:
     ^1.5.0 # dart run change_app_package_name:main com.new.package.name
+  build_runner: ^2.15.1
+  freezed: ^4.0.0-dev.3
+  json_serializable: ^6.15.2
+  riverpod_generator: ^4.0.10
     #  if need only android --android
     #  if need only iod --ios
 
@@ -74,6 +82,8 @@ flutter:
     - assets/fonts/
     - assets/images/
     - assets/icons/
+    - assets/mock/
+    - assets/translations/
     - .env # environment file add asset
 
   # local all font

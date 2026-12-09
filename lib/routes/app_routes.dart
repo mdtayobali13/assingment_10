@@ -17,7 +17,7 @@ import 'package:assingment_ten_minutes/screens/base_screen/faq_screen/faq_screen
 import 'package:assingment_ten_minutes/screens/base_screen/privacy_policy_screen/privacy_policy_screen.dart';
 import 'package:assingment_ten_minutes/screens/base_screen/terms_and_conditions_screen/terms_and_conditions_screen.dart';
 import 'package:assingment_ten_minutes/screens/home_screen/home_screen.dart';
-import 'package:assingment_ten_minutes/screens/notices_screen/notices_screen.dart';
+import 'package:assingment_ten_minutes/features/notices/presentation/screens/notices_screen.dart';
 import 'package:assingment_ten_minutes/screens/profile_screen/profile_screen.dart';
 import 'package:assingment_ten_minutes/screens/splash_screen/splash_screen.dart';
 import 'package:assingment_ten_minutes/utils/app_log.dart';
@@ -58,10 +58,22 @@ class AppRoutes {
         name: AppRoutesKey.instance.notFoundScreen,
         builder: (context, state) => NotFoundScreen(),
       ),
-      GoRoute(path: "/${AppRoutesKey.instance.errorScreen}", name: AppRoutesKey.instance.errorScreen, builder: (context, state) => ErrorScreen()),
+      GoRoute(
+        path: "/${AppRoutesKey.instance.errorScreen}",
+        name: AppRoutesKey.instance.errorScreen,
+        builder: (context, state) => ErrorScreen(),
+      ),
       ////// base routes
-      GoRoute(path: "/${AppRoutesKey.instance.aboutScreen}", name: AppRoutesKey.instance.aboutScreen, builder: (context, state) => AboutUsScreen()),
-      GoRoute(path: "/${AppRoutesKey.instance.faqsScreen}", name: AppRoutesKey.instance.faqsScreen, builder: (context, state) => FaqScreen()),
+      GoRoute(
+        path: "/${AppRoutesKey.instance.aboutScreen}",
+        name: AppRoutesKey.instance.aboutScreen,
+        builder: (context, state) => AboutUsScreen(),
+      ),
+      GoRoute(
+        path: "/${AppRoutesKey.instance.faqsScreen}",
+        name: AppRoutesKey.instance.faqsScreen,
+        builder: (context, state) => FaqScreen(),
+      ),
       GoRoute(
         path: "/${AppRoutesKey.instance.privacyPolicyScreen}",
         name: AppRoutesKey.instance.privacyPolicyScreen,
@@ -74,8 +86,16 @@ class AppRoutes {
       ),
 
       ////// auth routes
-      GoRoute(path: "/${AppRoutesKey.instance.signInScreen}", name: AppRoutesKey.instance.signInScreen, builder: (context, state) => SignInScreen()),
-      GoRoute(path: "/${AppRoutesKey.instance.signUpScreen}", name: AppRoutesKey.instance.signUpScreen, builder: (context, state) => SignUpScreen()),
+      GoRoute(
+        path: "/${AppRoutesKey.instance.signInScreen}",
+        name: AppRoutesKey.instance.signInScreen,
+        builder: (context, state) => SignInScreen(),
+      ),
+      GoRoute(
+        path: "/${AppRoutesKey.instance.signUpScreen}",
+        name: AppRoutesKey.instance.signUpScreen,
+        builder: (context, state) => SignUpScreen(),
+      ),
       GoRoute(
         path: "/${AppRoutesKey.instance.signUpVerifyScreen}",
         name: AppRoutesKey.instance.signUpVerifyScreen,
@@ -87,7 +107,11 @@ class AppRoutes {
         builder: (context, state) => OnBoardScreen(),
       ),
 
-      GoRoute(path: "/${AppRoutesKey.instance.forgotScreen}", name: AppRoutesKey.instance.forgotScreen, builder: (context, state) => ForgotScreen()),
+      GoRoute(
+        path: "/${AppRoutesKey.instance.forgotScreen}",
+        name: AppRoutesKey.instance.forgotScreen,
+        builder: (context, state) => ForgotScreen(),
+      ),
 
       /////// main route screen
       StatefulShellRoute.indexedStack(
@@ -126,7 +150,8 @@ class AppRoutes {
       if (asyncStatus.isLoading) return null;
       if (asyncStatus.hasError) return "/${AppRoutesKey.instance.errorScreen}";
       final isOnline = asyncStatus.value ?? true;
-      final goingToNoInternet = state.name == AppRoutesKey.instance.noInternetScreen;
+      final goingToNoInternet =
+          state.name == AppRoutesKey.instance.noInternetScreen;
 
       // Screens that work offline without being interrupted by connectivity changes
       final currentPath = state.uri.toString();
@@ -167,7 +192,13 @@ class AppRoutes {
     String? fragment,
   }) {
     try {
-      router.goNamed(value, pathParameters: pathParameters, extra: extra, fragment: fragment, queryParameters: queryParameters);
+      router.goNamed(
+        value,
+        pathParameters: pathParameters,
+        extra: extra,
+        fragment: fragment,
+        queryParameters: queryParameters,
+      );
     } catch (e) {
       errorLog("goNamed", e);
     }
@@ -188,7 +219,12 @@ class AppRoutes {
     Object? extra,
   }) {
     try {
-      router.replaceNamed(value, pathParameters: pathParameters, extra: extra, queryParameters: queryParameters);
+      router.replaceNamed(
+        value,
+        pathParameters: pathParameters,
+        extra: extra,
+        queryParameters: queryParameters,
+      );
     } catch (e) {
       errorLog("replaceNamed", e);
     }
@@ -214,7 +250,12 @@ class AppRoutes {
     Object? extra,
   }) {
     try {
-      router.pushNamed(value, pathParameters: pathParameters, extra: extra, queryParameters: queryParameters);
+      router.pushNamed(
+        value,
+        pathParameters: pathParameters,
+        extra: extra,
+        queryParameters: queryParameters,
+      );
     } catch (e) {
       errorLog("pushNamed", e);
     }
@@ -235,7 +276,12 @@ class AppRoutes {
     Object? extra,
   }) {
     try {
-      router.pushReplacementNamed(value, pathParameters: pathParameters, extra: extra, queryParameters: queryParameters);
+      router.pushReplacementNamed(
+        value,
+        pathParameters: pathParameters,
+        extra: extra,
+        queryParameters: queryParameters,
+      );
     } catch (e) {
       errorLog("pushReplacementNamed", e);
     }
