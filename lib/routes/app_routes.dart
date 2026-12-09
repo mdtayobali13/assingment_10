@@ -1,25 +1,26 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod_template/error_handling_screen/error_screen/error_screen.dart';
-import 'package:flutter_riverpod_template/error_handling_screen/no_internet_screen/no_internet_screen.dart';
-import 'package:flutter_riverpod_template/error_handling_screen/not_found_screen/not_found_screen.dart';
-import 'package:flutter_riverpod_template/routes/app_routes_key.dart';
-import 'package:flutter_riverpod_template/routes/internet_check_provider.dart';
-import 'package:flutter_riverpod_template/screens/app_navigation/app_navigation_screen.dart';
-import 'package:flutter_riverpod_template/screens/auth_screen/forgot_screen/forgot_screen.dart';
-import 'package:flutter_riverpod_template/screens/auth_screen/on_board_screen/on_board_screen.dart';
-import 'package:flutter_riverpod_template/screens/auth_screen/sign_in_screen/sign_in_screen.dart';
-import 'package:flutter_riverpod_template/screens/auth_screen/sign_up_screen/sign_up_screen.dart';
-import 'package:flutter_riverpod_template/screens/auth_screen/sign_up_verify_screen/sign_up_verify_screen.dart';
-import 'package:flutter_riverpod_template/screens/base_screen/about_us_screen/about_us_screen.dart';
-import 'package:flutter_riverpod_template/screens/base_screen/faq_screen/faq_screen.dart';
-import 'package:flutter_riverpod_template/screens/base_screen/privacy_policy_screen/privacy_policy_screen.dart';
-import 'package:flutter_riverpod_template/screens/base_screen/terms_and_conditions_screen/terms_and_conditions_screen.dart';
-import 'package:flutter_riverpod_template/screens/home_screen/home_screen.dart';
-import 'package:flutter_riverpod_template/screens/profile_screen/profile_screen.dart';
-import 'package:flutter_riverpod_template/screens/splash_screen/splash_screen.dart';
-import 'package:flutter_riverpod_template/utils/app_log.dart';
+import 'package:assingment_ten_minutes/error_handling_screen/error_screen/error_screen.dart';
+import 'package:assingment_ten_minutes/error_handling_screen/no_internet_screen/no_internet_screen.dart';
+import 'package:assingment_ten_minutes/error_handling_screen/not_found_screen/not_found_screen.dart';
+import 'package:assingment_ten_minutes/routes/app_routes_key.dart';
+import 'package:assingment_ten_minutes/routes/internet_check_provider.dart';
+import 'package:assingment_ten_minutes/screens/app_navigation/app_navigation_screen.dart';
+import 'package:assingment_ten_minutes/screens/auth_screen/forgot_screen/forgot_screen.dart';
+import 'package:assingment_ten_minutes/screens/auth_screen/on_board_screen/on_board_screen.dart';
+import 'package:assingment_ten_minutes/screens/auth_screen/sign_in_screen/sign_in_screen.dart';
+import 'package:assingment_ten_minutes/screens/auth_screen/sign_up_screen/sign_up_screen.dart';
+import 'package:assingment_ten_minutes/screens/auth_screen/sign_up_verify_screen/sign_up_verify_screen.dart';
+import 'package:assingment_ten_minutes/screens/base_screen/about_us_screen/about_us_screen.dart';
+import 'package:assingment_ten_minutes/screens/base_screen/faq_screen/faq_screen.dart';
+import 'package:assingment_ten_minutes/screens/base_screen/privacy_policy_screen/privacy_policy_screen.dart';
+import 'package:assingment_ten_minutes/screens/base_screen/terms_and_conditions_screen/terms_and_conditions_screen.dart';
+import 'package:assingment_ten_minutes/screens/home_screen/home_screen.dart';
+import 'package:assingment_ten_minutes/screens/notices_screen/notices_screen.dart';
+import 'package:assingment_ten_minutes/screens/profile_screen/profile_screen.dart';
+import 'package:assingment_ten_minutes/screens/splash_screen/splash_screen.dart';
+import 'package:assingment_ten_minutes/utils/app_log.dart';
 import 'package:go_router/go_router.dart';
 
 final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -37,7 +38,16 @@ class AppRoutes {
     initialLocation: AppRoutesKey.instance.initial,
     routes: [
       /// initial routes
-      GoRoute(path: AppRoutesKey.instance.initial, name: AppRoutesKey.instance.splash, builder: (context, state) => SplashScreen()),
+      GoRoute(
+        path: AppRoutesKey.instance.initial,
+        name: AppRoutesKey.instance.noticesScreen,
+        builder: (context, state) => const NoticesScreen(),
+      ),
+      GoRoute(
+        path: "/${AppRoutesKey.instance.splash}",
+        name: AppRoutesKey.instance.splash,
+        builder: (context, state) => const SplashScreen(),
+      ),
       GoRoute(
         path: "/${AppRoutesKey.instance.noInternetScreen}",
         name: AppRoutesKey.instance.noInternetScreen,
@@ -118,21 +128,21 @@ class AppRoutes {
       final isOnline = asyncStatus.value ?? true;
       final goingToNoInternet = state.name == AppRoutesKey.instance.noInternetScreen;
 
-      // Auth flow screens that should not be interrupted by connectivity changes
+      // Screens that work offline without being interrupted by connectivity changes
       final currentPath = state.uri.toString();
-      final authPaths = [
-        // AppRoutesKey.instance.signInScreen,
-        // AppRoutesKey.instance.signUpScreen,
+      final offlineSafePaths = [
+        AppRoutesKey.instance.initial,
+        "/${AppRoutesKey.instance.noticesScreen}",
       ];
-      final isInAuthFlow = authPaths.any((p) => currentPath.contains(p));
+      final isOfflineSafe = offlineSafePaths.contains(currentPath);
 
-      // Don't redirect to noInternet if user is in the auth flow
-      if (!isOnline && !goingToNoInternet && !isInAuthFlow) {
+      // Don't redirect to noInternet if user is on an offline-safe screen
+      if (!isOnline && !goingToNoInternet && !isOfflineSafe) {
         return "/${AppRoutesKey.instance.noInternetScreen}";
       }
-      // When internet comes back from noInternet screen, go to sign-in instead of splash
+      // When internet comes back from noInternet screen, return to Notices
       if (isOnline && goingToNoInternet) {
-        return "/${AppRoutesKey.instance.signInScreen}";
+        return AppRoutesKey.instance.initial;
       }
       return null;
     },

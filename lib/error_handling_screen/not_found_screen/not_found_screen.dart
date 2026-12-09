@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod_template/constant/app_colors.dart';
-import 'package:flutter_riverpod_template/routes/app_routes.dart';
-import 'package:flutter_riverpod_template/utils/app_size.dart';
-import 'package:flutter_riverpod_template/utils/gap.dart';
-import 'package:flutter_riverpod_template/widgets/app_image/app_image.dart';
-import 'package:flutter_riverpod_template/widgets/buttons/app_button.dart';
-import 'package:flutter_riverpod_template/widgets/texts/app_text.dart';
+import 'package:assingment_ten_minutes/constant/app_colors.dart';
+import 'package:assingment_ten_minutes/routes/app_routes.dart';
+import 'package:assingment_ten_minutes/utils/app_size.dart';
+import 'package:assingment_ten_minutes/utils/gap.dart';
+import 'package:assingment_ten_minutes/widgets/app_image/app_image.dart';
+import 'package:assingment_ten_minutes/widgets/buttons/app_button.dart';
+import 'package:assingment_ten_minutes/widgets/texts/app_text.dart';
 
 class NotFoundScreen extends StatelessWidget {
   const NotFoundScreen({super.key});

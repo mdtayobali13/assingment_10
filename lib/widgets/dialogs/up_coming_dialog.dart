@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod_template/constant/app_colors.dart';
-import 'package:flutter_riverpod_template/routes/app_routes.dart';
-import 'package:flutter_riverpod_template/utils/app_log.dart';
-import 'package:flutter_riverpod_template/utils/app_size.dart';
-import 'package:flutter_riverpod_template/utils/gap.dart';
-import 'package:flutter_riverpod_template/widgets/texts/app_text.dart';
+import 'package:assingment_ten_minutes/constant/app_colors.dart';
+import 'package:assingment_ten_minutes/routes/app_routes.dart';
+import 'package:assingment_ten_minutes/utils/app_log.dart';
+import 'package:assingment_ten_minutes/utils/app_size.dart';
+import 'package:assingment_ten_minutes/utils/gap.dart';
+import 'package:assingment_ten_minutes/widgets/texts/app_text.dart';
 
 void callUpComingDialog() {
   try {
@@ -56,7 +56,7 @@ class UpComingDialog extends StatelessWidget {
             fontSize: AppSize.width(value: 18),
           ),
 
-          AppText(text: "We’re almost ready to show you. Get ready to be amazed.", textAlign: TextAlign.center),
+          AppText(text: "Weâ€™re almost ready to show you. Get ready to be amazed.", textAlign: TextAlign.center),
           Gap(height: 10),
         ],
       ),

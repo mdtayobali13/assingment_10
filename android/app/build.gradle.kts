@@ -1,11 +1,10 @@
 import java.util.Properties
 import java.io.FileInputStream
-import com.android.build.api.dsl.ApplicationExtension
-import org.gradle.kotlin.dsl.configure
 
 plugins {
     id("com.android.application")
-    // The Flutter Gradle Plugin must be applied after the Android plugin.
+    id("org.jetbrains.kotlin.android")
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
 
@@ -15,8 +14,8 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
-extensions.configure<ApplicationExtension> {
-    namespace = "com.example.flutter_riverpod_template"
+android {
+    namespace = "com.example.assingment_ten_minutes"
     compileSdk = 37
     ndkVersion = "29.0.14033849"
     buildToolsVersion = "36.0.0"
@@ -29,7 +28,7 @@ extensions.configure<ApplicationExtension> {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.flutter_riverpod_template"
+        applicationId = "com.example.assingment_ten_minutes"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

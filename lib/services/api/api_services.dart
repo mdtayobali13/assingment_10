@@ -2,12 +2,12 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:flutter_riverpod_template/routes/app_routes.dart';
-import 'package:flutter_riverpod_template/routes/app_routes_key.dart';
-import 'package:flutter_riverpod_template/services/api/api.dart';
-import 'package:flutter_riverpod_template/services/storage/storage_services.dart';
-import 'package:flutter_riverpod_template/utils/app_log.dart';
-import 'package:flutter_riverpod_template/utils/app_snack_bar.dart';
+import 'package:assingment_ten_minutes/routes/app_routes.dart';
+import 'package:assingment_ten_minutes/routes/app_routes_key.dart';
+import 'package:assingment_ten_minutes/services/api/api.dart';
+import 'package:assingment_ten_minutes/services/storage/storage_services.dart';
+import 'package:assingment_ten_minutes/utils/app_log.dart';
+import 'package:assingment_ten_minutes/utils/app_snack_bar.dart';
 
 class ApiServices {
   ///////////////

@@ -5,12 +5,27 @@ class AppColors {
   static final AppColors _instance = AppColors._privateConstructor();
   static AppColors get instance => _instance;
   ////////////////  app primary use color
-  Color primary = Color(0xff111518);
-  Color success = Color(0xff29B000);
-  final Color error = Color(0xFFFF3B28);
-  final Color yellow = Color(0xFFFFBE00);
-  final Color blue = Color(0xFF0051FF);
+  Color primary = const Color(0xFF0891B2);
+  final Color primarySoft = const Color(0xFFE6F6FA);
+  final Color deepNavy = const Color(0xFF0F2530);
+  final Color error = const Color(0xFFE5484D);
+  final Color errorSoft = const Color(0xFFFCEAEA);
+  Color success = const Color(0xff29B000);
+  final Color yellow = const Color(0xFFFFBE00);
+  final Color blue = const Color(0xFF0051FF);
   final Color transparent = Colors.transparent;
+
+  ////////////////  app surface & neutral UI color
+  final Color scaffoldBg = const Color(0xFFF3F7F8);
+  final Color cardSurface = const Color(0xFFFFFFFF);
+  final Color cardBorder = const Color(0xFFE7EEF0);
+  final Color cardShadow = const Color(0x0D0F2530);
+  final Color chipBorder = const Color(0xFFDCE5E8);
+  final Color neutralIconBg = const Color(0xFFF0F3F5);
+  final Color subtitleText = const Color(0xFF64748B);
+  final Color mutedAction = const Color(0xFF94A3B8);
+  final Color skeletonBase = const Color(0xFFE3EDF0);
+  final Color skeletonHighlight = const Color(0xFFF4F9FA);
 
   ////////////////  app gray color
   final Color gray50 = Color(0xff8E98A8);

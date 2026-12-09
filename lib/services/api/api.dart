@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter_riverpod_template/constant/app_api_url.dart';
-import 'package:flutter_riverpod_template/routes/app_routes.dart';
-import 'package:flutter_riverpod_template/routes/app_routes_key.dart';
-import 'package:flutter_riverpod_template/services/api/non_auth_api.dart';
-import 'package:flutter_riverpod_template/services/storage/storage_services.dart';
-import 'package:flutter_riverpod_template/utils/app_log.dart';
+import 'package:assingment_ten_minutes/constant/app_api_url.dart';
+import 'package:assingment_ten_minutes/routes/app_routes.dart';
+import 'package:assingment_ten_minutes/routes/app_routes_key.dart';
+import 'package:assingment_ten_minutes/services/api/non_auth_api.dart';
+import 'package:assingment_ten_minutes/services/storage/storage_services.dart';
+import 'package:assingment_ten_minutes/utils/app_log.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 class AppApi {
@@ -53,7 +53,7 @@ class AppApi {
   }
 
   void _onError(DioException error, ErrorInterceptorHandler handler) async {
-    appLog('API error — status: ${error.response?.statusCode} | ${error.message}');
+    appLog('API error â€” status: ${error.response?.statusCode} | ${error.message}');
 
     if (error.response?.statusCode == 401) {
       try {
@@ -68,7 +68,7 @@ class AppApi {
         errorLog('token refresh failed', e);
       }
 
-      // Refresh failed — logout and redirect
+      // Refresh failed â€” logout and redirect
       await _forceLogout();
       return handler.next(error);
     }
@@ -76,7 +76,7 @@ class AppApi {
     handler.next(error);
   }
 
-  // #12 — Mutex-guarded refresh: only one refresh in-flight at a time
+  // #12 â€” Mutex-guarded refresh: only one refresh in-flight at a time
   Future<String?> _refreshAccessToken() async {
     if (_isRefreshing) {
       // Queue callers that arrive while refresh is in-flight
@@ -115,7 +115,7 @@ class AppApi {
     return newToken;
   }
 
-  // #13 — Clear auth header before redirect so it can't leak on the splash route
+  // #13 â€” Clear auth header before redirect so it can't leak on the splash route
   Future<void> _forceLogout() async {
     _dio.options.headers.remove('Authorization');
     await StorageServices.instance.logout();

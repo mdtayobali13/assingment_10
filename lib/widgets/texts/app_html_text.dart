@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod_template/utils/app_log.dart';
-import 'package:flutter_riverpod_template/widgets/texts/languages/language_provider.dart';
-import 'package:flutter_riverpod_template/widgets/texts/app_text.dart';
+import 'package:assingment_ten_minutes/utils/app_log.dart';
+import 'package:assingment_ten_minutes/widgets/texts/languages/language_provider.dart';
+import 'package:assingment_ten_minutes/widgets/texts/app_text.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:html/parser.dart' as html_parser;
@@ -28,7 +28,7 @@ class _AppHtmlWidgetState extends ConsumerState<AppHtmlWidget> {
       final prefs = await SharedPreferences.getInstance();
       final targetLang = langCode.split("_")[0].toLowerCase();
 
-      // English → no translation
+      // English â†’ no translation
       if (targetLang == "en") return widget.html;
 
       final cacheKey = "html_translation_${widget.html.hashCode}_$targetLang";

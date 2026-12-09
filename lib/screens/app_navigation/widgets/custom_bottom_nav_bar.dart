@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod_template/constant/app_colors.dart';
-import 'package:flutter_riverpod_template/screens/app_navigation/widgets/nav_bar_item.dart';
+import 'package:assingment_ten_minutes/constant/app_colors.dart';
+import 'package:assingment_ten_minutes/screens/app_navigation/widgets/nav_bar_item.dart';
 
 class CustomBottomNavBar extends StatelessWidget {
   final int currentIndex;

@@ -1,6 +1,6 @@
-import 'package:flutter_riverpod_template/constant/app_api_url.dart';
-import 'package:flutter_riverpod_template/services/storage/storage_services.dart';
-import 'package:flutter_riverpod_template/utils/app_log.dart';
+import 'package:assingment_ten_minutes/constant/app_api_url.dart';
+import 'package:assingment_ten_minutes/services/storage/storage_services.dart';
+import 'package:assingment_ten_minutes/utils/app_log.dart';
 import 'package:socket_io_client/socket_io_client.dart' as io;
 
 class AppSocketAllOperation {
